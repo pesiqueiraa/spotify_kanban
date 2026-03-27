@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify 2023: Kanban</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      padding: 30px 40px;
+      min-height: 100vh;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      color: #1DB954;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    #kanban {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .coluna {
+      flex: 1;
+      min-height: 520px;
+      background: #e4e6ea;
+      border-radius: 12px;
+      padding: 16px;
+      transition: background 0.15s, outline 0.15s;
+    }
+
+    .coluna.drag-over {
+      background: #d4d8de;
+      outline: 2px dashed #1DB954;
+    }
+
+    .coluna-header {
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #col-ouvir      .coluna-header { border-color: #aaaaaa; }
+    #col-gostei     .coluna-header { border-color: #1DB954; }
+    #col-nao-gostei .coluna-header { border-color: #e05555; }
+
+    .coluna-contador {
+      font-size: 12px;
+      color: #999;
+      background: white;
+      border-radius: 10px;
+      padding: 1px 8px;
+      font-weight: normal;
+    }
+
+    .coluna-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 60px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      padding: 10px 12px;
+      cursor: grab;
+      user-select: none;
+      transition: box-shadow 0.12s, opacity 0.12s;
+    }
+
+    .card:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    }
+
+    .card:active {
+      cursor: grabbing;
+    }
+
+    .card.dragging {
+      opacity: 0.4;
+    }
+
+    .card-nome {
+      font-size: 13px;
+      font-weight: bold;
+      color: #222;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-artista {
+      font-size: 11px;
+      color: #888;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-streams {
+      font-size: 12px;
+      font-weight: bold;
+      color: #1DB954;
+      margin-top: 6px;
+    }
+
+    #viewport {
+      overflow: hidden;
+      cursor: default;
+    }
+
+    #viewport.panning {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Spotify 2023: Kanban</h1>
+    <p>Arraste as musicas para as colunas conforme voce vai ouvindo.</p>
+  </header>
+
+  <div id="viewport">
+  <div id="kanban">
+
+    <div class="coluna" id="col-ouvir">
+      <div class="coluna-header">
+        Para ouvir
+        <span class="coluna-contador" id="cnt-ouvir">0</span>
+      </div>
+      <div class="coluna-cards" id="cards-ouvir"></div>
+    </div>
+
+    <div class="coluna" id="col-gostei">
+      <div class="coluna-header">
+        Gostei
+        <span class="coluna-contador" id="cnt-gostei">0</span>
+      </div>
+      <div class="coluna-cards" id="cards-gostei"></div>
+    </div>
+
+    <div class="coluna" id="col-nao-gostei">
+      <div class="coluna-header">
+        Nao gostei
+        <span class="coluna-contador" id="cnt-nao-gostei">0</span>
+      </div>
+      <div class="coluna-cards" id="cards-nao-gostei"></div>
+    </div>
+
+  </div>
+  </div>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="scripts.js"></script>
+
+</body>
+</html>
